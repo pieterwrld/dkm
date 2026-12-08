@@ -49,6 +49,11 @@ function dkm_nav_items(): array {
 		if ( ! $term || is_wp_error( $term ) ) {
 			continue;
 		}
+		// Sale only shows while something is actually reduced. Sending anyone
+		// to an empty page is worse than not offering the link at all.
+		if ( 'sale' === $slug && $term->count < 1 ) {
+			continue;
+		}
 		$items[] = array(
 			'label' => $label,
 			'url'   => (string) get_term_link( $term ),

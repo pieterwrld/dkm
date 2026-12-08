@@ -50,8 +50,9 @@ get_template_part( 'template-parts/ticker' );
 			<a class="nav__btn" href="<?php echo esc_url( dkm_info_page_url() ); ?>"><?php esc_html_e( 'Informatie', 'dkm' ); ?></a>
 
 			<?php
+			// Same here: no reduced watches, no Sale button.
 			$sale = get_term_by( 'slug', 'sale', 'product_cat' );
-			if ( $sale && ! is_wp_error( $sale ) ) :
+			if ( $sale && ! is_wp_error( $sale ) && $sale->count > 0 ) :
 				?>
 				<a class="nav__btn nav__btn--red" href="<?php echo esc_url( (string) get_term_link( $sale ) ); ?>">
 					<?php
