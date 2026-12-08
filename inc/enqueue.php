@@ -102,10 +102,6 @@ function dkm_script_data(): array {
 		$data['checkoutUrl'] = wc_get_checkout_url();
 	}
 
-	if ( dkm_black_friday_active() ) {
-		$data['blackFridayEnds'] = dkm_black_friday_ends();
-	}
-
 	return $data;
 }
 

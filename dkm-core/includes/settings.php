@@ -33,7 +33,7 @@ function dkm_settings_schema(): array {
 					'titel'  => __( 'Balk bovenaan', 'dkm' ),
 					'velden' => array(
 						'bf_enabled' => array( 'type' => 'bool', 'label' => __( 'Actie loopt', 'dkm' ), 'uitleg' => __( 'Zet de rode balk en de banner aan of uit.', 'dkm' ) ),
-						'bf_label'   => array( 'type' => 'text', 'label' => __( 'Naam van de actie', 'dkm' ) ),
+						'bf_label'   => array( 'type' => 'text', 'label' => __( 'Naam van de actie', 'dkm' ), 'uitleg' => __( 'Leeg laten als de actie geen eigen naam heeft.', 'dkm' ) ),
 						'bf_text'    => array( 'type' => 'text', 'label' => __( 'Tekst in de balk', 'dkm' ) ),
 						'bf_until'   => array( 'type' => 'date', 'label' => __( 'Loopt tot en met', 'dkm' ) ),
 					),
@@ -228,12 +228,12 @@ function dkm_settings_tier_groups(): array {
 function dkm_settings_defaults(): array {
 	$uit = array(
 		'bf_enabled'        => false,
-		'bf_label'          => __( 'Black Friday', 'dkm' ),
-		'bf_text'           => __( 'Kortingen tot €200', 'dkm' ),
+		'bf_label'          => '',
+		'bf_text'           => '',
 		'bf_until'          => '',
 		'bf_banner_mobile'  => 0,
 		'bf_banner_desktop' => 0,
-		'bf_banner_cta'     => __( 'Shop de Black Friday deals', 'dkm' ),
+		'bf_banner_cta'     => __( 'Bekijk de aanbiedingen', 'dkm' ),
 		'bf_banner_link'    => '',
 		'stat_delivered'    => '1200',
 		'stat_reviews'      => '800',

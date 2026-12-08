@@ -9,16 +9,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! dkm_black_friday_active() ) {
+if ( ! dkm_promo_active() ) {
 	return;
 }
 
-$label = (string) dkm_opt( 'bf_label', __( 'Black Friday', 'dkm' ) );
+$label = trim( (string) dkm_opt( 'bf_label', '' ) );
 $text  = (string) dkm_opt( 'bf_text', __( 'Tot 30% korting op geselecteerde modellen', 'dkm' ) );
 ?>
 <div class="bf">
 	<div class="bf__in">
-		<span class="bf__tag"><i class="bf__dot" aria-hidden="true"></i><?php echo esc_html( $label ); ?></span>
+		<?php if ( '' !== $label ) : ?>
+			<span class="bf__tag"><i class="bf__dot" aria-hidden="true"></i><?php echo esc_html( $label ); ?></span>
+		<?php endif; ?>
 		<span class="bf__txt"><?php echo esc_html( $text ); ?></span>
 	</div>
 </div>

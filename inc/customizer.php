@@ -19,14 +19,14 @@ function dkm_customize_register( WP_Customize_Manager $wp_customize ): void {
 		)
 	);
 
-	/* ---- Black Friday ---- */
+	/* ---- The campaign bar ---- */
 
 	$wp_customize->add_section(
 		'dkm_bf',
 		array(
-			'title'       => __( 'Actiebalk (Black Friday)', 'dkm' ),
+			'title'       => __( 'Actiebalk', 'dkm' ),
 			'panel'       => 'dkm',
-			'description' => __( 'Zet de rode balk aan met een aftelling tot het einde van de actiedag. Staat de actie uit, dan is de hele site weer goud.', 'dkm' ),
+			'description' => __( 'Zet de rode balk aan tot het einde van de actie. Staat de actie uit, dan is de hele site weer goud.', 'dkm' ),
 		)
 	);
 
@@ -82,7 +82,7 @@ function dkm_customize_register( WP_Customize_Manager $wp_customize ): void {
 	$wp_customize->add_setting(
 		'dkm_bf_label',
 		array(
-			'default'           => __( 'Black Friday', 'dkm' ),
+			'default'           => '',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);

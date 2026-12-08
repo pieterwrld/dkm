@@ -53,7 +53,7 @@ function dkm_nav_items(): array {
 			'label' => $label,
 			'url'   => (string) get_term_link( $term ),
 			'slug'  => $slug,
-			'red'   => 'sale' === $slug && dkm_black_friday_active(),
+			'red'   => 'sale' === $slug && dkm_promo_active(),
 		);
 	}
 

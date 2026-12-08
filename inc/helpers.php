@@ -34,36 +34,40 @@ function dkm_price( $amount ): string {
 /**
  * What the red badge on a reduced watch says.
  *
- * During Black Friday it names the sale, because that is what the bar at the
- * top of every page is shouting about. The rest of the year it is the plain
- * percentage, which says more when there is no campaign to lean on.
+ * While a campaign is running it carries the campaign's own name, because
+ * that is what the bar at the top of every page is saying. The rest of the
+ * year it is the plain percentage, which says more on its own.
  *
  * @param int $procent How much is off, as a whole number.
  */
 function dkm_sale_badge( int $procent ): string {
-	if ( dkm_black_friday_active() ) {
-		return (string) dkm_opt( 'bf_label', __( 'Black Friday', 'dkm' ) );
+	$naam = trim( (string) dkm_opt( 'bf_label', '' ) );
+	if ( '' !== $naam && dkm_promo_active() ) {
+		return $naam;
 	}
 
 	return $procent ? '-' . $procent . '%' : __( 'Sale', 'dkm' );
 }
 
 /**
- * Whether the Black Friday mode is on. Red takes over from gold while it is.
+ * Whether a campaign is running. Red takes over from gold while one is.
+ *
+ * There is no campaign by default: the switch, the name and the end date are
+ * all set per campaign under De Klokjesman, Inhoud.
  */
-function dkm_black_friday_active(): bool {
+function dkm_promo_active(): bool {
 	if ( ! dkm_opt( 'bf_enabled', false ) ) {
 		return false;
 	}
-	$ends = dkm_black_friday_ends();
+	$ends = dkm_promo_ends();
 	return $ends && $ends > time();
 }
 
 /**
- * Unix timestamp the Black Friday countdown runs to. Midnight at the end of the
- * configured day, in the site's own timezone.
+ * Unix timestamp the campaign runs to. Midnight at the end of the configured
+ * day, in the site's own timezone.
  */
-function dkm_black_friday_ends(): int {
+function dkm_promo_ends(): int {
 	$date = (string) dkm_opt( 'bf_until', '' );
 	if ( '' === $date ) {
 		return 0;

@@ -167,9 +167,6 @@ function dkm_related_same_tier( array $related_ids, int $product_id, array $args
 add_filter( 'body_class', 'dkm_body_class' );
 
 function dkm_body_class( array $classes ): array {
-	if ( dkm_black_friday_active() ) {
-		$classes[] = 'dkm-bf';
-	}
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		$tier      = dkm_product_tier( get_the_ID() );
 		$classes[] = 'dkm-pdp';

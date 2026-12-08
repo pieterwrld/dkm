@@ -1,6 +1,6 @@
 <?php
 /**
- * The Black Friday banner.
+ * The campaign banner.
  *
  * Two artworks, one upright for a phone and one wide for a desktop, each with
  * a strip of empty space along the bottom. The call to action sits in that
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! dkm_black_friday_active() ) {
+if ( ! dkm_promo_active() ) {
 	return;
 }
 
@@ -28,15 +28,15 @@ if ( ! $mobiel && ! $desktop ) {
 $breed  = $desktop ? $desktop : $mobiel;
 $smal   = $mobiel ? $mobiel : $desktop;
 $link   = (string) dkm_opt( 'bf_banner_link', '' );
-$knop   = (string) dkm_opt( 'bf_banner_cta', __( 'Shop de Black Friday deals', 'dkm' ) );
-$alt    = __( 'Black Friday bij De Klokjesman, kortingen tot 200 euro', 'dkm' );
+$knop   = (string) dkm_opt( 'bf_banner_cta', __( 'Bekijk de aanbiedingen', 'dkm' ) );
+$alt    = trim( (string) dkm_opt( 'bf_label', '' ) ) ?: __( 'Actie bij De Klokjesman', 'dkm' );
 
 if ( '' === $link ) {
 	$sale = get_term_by( 'slug', 'sale', 'product_cat' );
 	$link = ( $sale && ! is_wp_error( $sale ) ) ? (string) get_term_link( $sale ) : dkm_shop_url();
 }
 ?>
-<section class="bfb" aria-label="<?php esc_attr_e( 'Black Friday', 'dkm' ); ?>">
+<section class="bfb" aria-label="<?php echo esc_attr( $alt ); ?>">
 	<a class="bfb__link" href="<?php echo esc_url( $link ); ?>">
 		<span class="bfb__media">
 			<?php
